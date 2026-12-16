@@ -2,12 +2,15 @@
 
 Dự án Data Analyst End-to-End phân tích hành vi giữ chân khách hàng và tối ưu doanh thu trên bộ dữ liệu thương mại điện tử Olist (Brazil, ~100k đơn hàng).
 
-## Power BI Dashboard
+## Dashboard (Power BI và Excel)
 > 🚧 Đang cập nhật. Ảnh dashboard sẽ được đặt trong `assets/dashboard/` và nhúng tại đây.
 
-<!-- ![Overview](assets/dashboard/overview.png) -->
+<!-- ![Power BI - Overview](assets/dashboard/overview.png) -->
+<!-- ![Excel - Overview](assets/dashboard/excel_overview.png) -->
 
-Chi tiết mô hình dữ liệu và measure DAX: [powerbi/README.md](powerbi/README.md)
+Dashboard được dựng bằng cả hai công cụ, cùng nguồn dữ liệu và cùng định nghĩa chỉ số:
+- **Power BI**: mô hình dữ liệu, measure DAX và bố cục trang tại [powerbi/README.md](powerbi/README.md).
+- **Excel** (Power Query, Power Pivot, PivotChart): [excel/README.md](excel/README.md).
 
 ## Key Insights
 Phạm vi: ~99 nghìn đơn, ~96 nghìn khách hàng duy nhất, doanh thu thực nhận R$ 15,4 triệu (chỉ tính đơn `delivered`).
@@ -52,6 +55,7 @@ notebooks/  EDA và phân tích khám phá
 sql/        truy vấn SQL
 data/       raw (không commit) / interim / processed
 powerbi/    file .pbix, dữ liệu xuất, tài liệu
+excel/      file .xlsx và tài liệu dashboard Excel
 assets/     ảnh dashboard cho README
 docs/       data dictionary, câu hỏi nghiệp vụ
 tests/      kiểm thử

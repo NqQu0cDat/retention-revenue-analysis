@@ -3,7 +3,7 @@
 ## Tổng quan dự án
 Dự án Data Analyst End-to-End: phân tích hành vi giữ chân khách hàng (Retention, RFM) và tối ưu doanh thu thương mại điện tử trên bộ dữ liệu **Brazilian E-Commerce Public Dataset by Olist** (Kaggle).
 
-Luồng: `data/raw` (CSV Olist) → `src/` (làm sạch + phân tích bằng Python) → `data/processed` → `powerbi/` (dashboard) → `README.md` (trình bày cho nhà tuyển dụng/HR).
+Luồng: `data/raw` (CSV Olist) → `src/` (làm sạch + phân tích bằng Python) → `data/processed` → `powerbi/` và `excel/` (dashboard) → `README.md` (trình bày cho nhà tuyển dụng/HR).
 
 ## Lệnh thường dùng
 ```bash
