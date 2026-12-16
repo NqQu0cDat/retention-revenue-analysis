@@ -1,8 +1,32 @@
-# Excel Dashboard (Power Query + Power Pivot + PivotChart)
+# Excel Dashboard
 
-> Trạng thái: đang xây dựng. File `Olist_Dashboard.xlsx` và ảnh chụp sẽ được thêm khi hoàn thành.
+File dashboard: [Retention_RFM_Dashboard.xlsx](Retention_RFM_Dashboard.xlsx), sinh tự động bằng Python (openpyxl), dùng **cùng nguồn dữ liệu** (`data/processed`) và **cùng định nghĩa chỉ số** với bản Power BI. Xem đặc tả mô hình dữ liệu và measure tại [powerbi/README.md](../powerbi/README.md).
 
-Phiên bản Excel của dashboard, dùng **cùng nguồn dữ liệu** và **cùng định nghĩa chỉ số** với bản Power BI. Mô hình dữ liệu và các measure DAX giống nhau, nên tài liệu này chỉ nêu phần khác biệt của Excel. Xem đặc tả đầy đủ tại [powerbi/README.md](../powerbi/README.md).
+## 0. Bản dashboard dựng bằng Python (có sẵn)
+
+Tạo lại file bằng:
+```bash
+python -m src.export_excel
+```
+Chạy được trên Windows, Mac và Linux, không cần Power Pivot hay Excel desktop. Script có bước kiểm tra chất lượng dữ liệu (`src/data_quality.py`) trước khi xuất.
+
+| Sheet | Nội dung |
+|---|---|
+| **Retention** | 4 thẻ KPI (khách trong cohort, retention tháng 1, 6, 12), đường retention trung bình, nhận định tự cập nhật, heatmap cohort 2017-01 đến 2018-05 (M1 đến M12) |
+| **RFM** | 4 thẻ KPI, biểu đồ số khách và tỷ trọng doanh thu theo segment, bảng chi tiết 6 segment |
+| **Revenue Optimization** | 4 thẻ KPI, Pareto top 15 category, Freight % of Price theo bang, tỷ lệ `canceled` và `unavailable` theo tháng (tách riêng) |
+
+Lưu ý khi đọc số:
+- Các tỷ lệ, tổng, tỷ trọng, KPI và dòng trung bình có trọng số là **công thức Excel**, tham chiếu các bảng trong sheet.
+- Doanh thu chỉ tính đơn `delivered`, trong khoảng 2017-01 đến 2018-08 (tổng 15.175.520,24 BRL). Khác với tổng 15.419.773,75 ở mục 6 vì mục 6 chưa lọc thời gian.
+- Retention: ô trống = chưa tới kỳ quan sát; ô 0.0% = đã quan sát nhưng không có khách quay lại.
+- Dòng category không có tên được gộp vào `(unknown)`.
+- Biểu đồ của file này là biểu đồ Excel thường, không phải PivotChart, nên không có Slicer.
+
+---
+
+## Phụ lục: cách dựng bằng Power Query và Power Pivot (Windows)
+Các mục dưới đây mô tả cách dựng phiên bản có Slicer và Data Model, chưa được thực hiện.
 
 ## 1. Yêu cầu
 - Excel bản Windows (Microsoft 365 hoặc Pro Plus) có **Power Pivot**. Excel trên Mac không có Power Pivot.
