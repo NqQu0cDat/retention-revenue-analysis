@@ -6,8 +6,10 @@ __pycache__/
 .DS_Store
 .pytest_cache/
 
-# Dữ liệu thô và trung gian (không commit); processed và dashboard được giữ lại
+# Dữ liệu thô, trung gian và processed (không commit); powerbi/data_export và dashboard được giữ lại
 data/raw/*
 data/interim/*
+data/processed/*
 !data/raw/.gitkeep
 !data/interim/.gitkeep
+!data/processed/.gitkeep
